@@ -1,0 +1,7 @@
+# Q4 answer template
+
+I built a multi-agent win-win optimization system. It addresses the core pain point that token-plan, subsidy, quality, and risk decisions often optimize for one team while creating hidden costs for others. The system represents each stakeholder as an agent with explicit utility weights, lets stakeholder agents propose preferred plans, uses an optimizer agent to search the Pareto frontier, and asks a critic agent to verify each proposal against veto thresholds before a coordinator finalizes the decision.
+
+The core logic is: config input -> stakeholder proposal generation -> exhaustive candidate search -> Pareto filtering -> win-win score optimization -> critique against thresholds -> final report and event trace. The win-win score combines average utility, minimum utility, Nash social welfare, and a conflict penalty, so the chosen proposal is not just high-value, but also harder for any party to reject.
+
+In the sample run, the agents coordinate across a token quota plan, reward budget, and safety-review policy. The output includes `events.jsonl`, `final_state.json`, and a markdown decision memo. This structure can be extended with LLM-backed agents, long-horizon memory, or real business metrics. In a production version, the same design can improve evaluation pass rate by making trade-offs explicit, reduce repeated alignment meetings, and control token-plan or subsidy spending through auditable consensus rules.

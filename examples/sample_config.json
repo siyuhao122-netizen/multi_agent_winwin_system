@@ -1,0 +1,114 @@
+{
+  "stakeholders": [
+    {
+      "name": "GrowthTeam",
+      "description": "Wants higher conversion and revenue without harming retention.",
+      "weights": {
+        "revenue": 0.55,
+        "retention": 0.25,
+        "latency": -0.1,
+        "cost": -0.1,
+        "fairness": 0.15
+      },
+      "veto_threshold": 58
+    },
+    {
+      "name": "InfraTeam",
+      "description": "Wants low latency, manageable token usage, and predictable operations.",
+      "weights": {
+        "revenue": 0.1,
+        "retention": 0.15,
+        "latency": -0.45,
+        "cost": -0.4,
+        "fairness": 0.15
+      },
+      "veto_threshold": 57
+    },
+    {
+      "name": "UserAdvocate",
+      "description": "Wants inclusive access, better user value, and transparent trade-offs.",
+      "weights": {
+        "revenue": 0.05,
+        "retention": 0.35,
+        "latency": -0.15,
+        "cost": -0.05,
+        "fairness": 0.6
+      },
+      "veto_threshold": 60
+    },
+    {
+      "name": "FinanceTeam",
+      "description": "Wants controlled subsidies and positive unit economics.",
+      "weights": {
+        "revenue": 0.45,
+        "retention": 0.1,
+        "latency": -0.05,
+        "cost": -0.65,
+        "fairness": 0.05
+      },
+      "veto_threshold": 56
+    }
+  ],
+  "issues": [
+    {
+      "name": "token_plan",
+      "options": [
+        {
+          "name": "low_cost_cap",
+          "effects": {"revenue": -0.1, "retention": -0.2, "latency": -0.4, "cost": -0.7, "fairness": -0.1},
+          "cost": 0.2
+        },
+        {
+          "name": "balanced_dynamic_quota",
+          "effects": {"revenue": 0.35, "retention": 0.45, "latency": -0.1, "cost": -0.25, "fairness": 0.45},
+          "cost": 0.5
+        },
+        {
+          "name": "aggressive_unlimited_trial",
+          "effects": {"revenue": 0.6, "retention": 0.5, "latency": 0.25, "cost": 0.65, "fairness": 0.3},
+          "cost": 0.9
+        }
+      ]
+    },
+    {
+      "name": "reward_budget",
+      "options": [
+        {
+          "name": "flat_small_grant",
+          "effects": {"revenue": 0.05, "retention": 0.2, "latency": 0.0, "cost": -0.35, "fairness": 0.25},
+          "cost": 0.3
+        },
+        {
+          "name": "tiered_win_win_bonus",
+          "effects": {"revenue": 0.35, "retention": 0.35, "latency": 0.0, "cost": -0.15, "fairness": 0.4},
+          "cost": 0.55
+        },
+        {
+          "name": "large_growth_bonus",
+          "effects": {"revenue": 0.55, "retention": 0.25, "latency": 0.0, "cost": 0.45, "fairness": -0.1},
+          "cost": 0.8
+        }
+      ]
+    },
+    {
+      "name": "safety_review",
+      "options": [
+        {
+          "name": "manual_review_only",
+          "effects": {"revenue": -0.1, "retention": 0.05, "latency": 0.35, "cost": 0.2, "fairness": 0.2},
+          "cost": 0.4
+        },
+        {
+          "name": "risk_based_auto_review",
+          "effects": {"revenue": 0.25, "retention": 0.35, "latency": -0.2, "cost": -0.1, "fairness": 0.35},
+          "cost": 0.5
+        },
+        {
+          "name": "skip_review_for_speed",
+          "effects": {"revenue": 0.35, "retention": -0.25, "latency": -0.45, "cost": -0.3, "fairness": -0.45},
+          "cost": 0.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+{
+  "round_index": 1,
+  "status": "consensus",
+  "stakeholders": [
+    {
+      "name": "GrowthTeam",
+      "weights": {
+        "revenue": 0.55,
+        "retention": 0.25,
+        "latency": -0.1,
+        "cost": -0.1,
+        "fairness": 0.15
+      },
+      "veto_threshold": 58.0,
+      "description": "Wants higher conversion and revenue without harming retention."
+    },
+    {
+      "name": "InfraTeam",
+      "weights": {
+        "revenue": 0.1,
+        "retention": 0.15,
+        "latency": -0.45,
+        "cost": -0.4,
+        "fairness": 0.15
+      },
+      "veto_threshold": 57.0,
+      "description": "Wants low latency, manageable token usage, and predictable operations."
+    },
+    {
+      "name": "UserAdvocate",
+      "weights": {
+        "revenue": 0.05,
+        "retention": 0.35,
+        "latency": -0.15,
+        "cost": -0.05,
+        "fairness": 0.6
+      },
+      "veto_threshold": 60.0,
+      "description": "Wants inclusive access, better user value, and transparent trade-offs."
+    },
+    {
+      "name": "FinanceTeam",
+      "weights": {
+        "revenue": 0.45,
+        "retention": 0.1,
+        "latency": -0.05,
+        "cost": -0.65,
+        "fairness": 0.05
+      },
+      "veto_threshold": 56.0,
+      "description": "Wants controlled subsidies and positive unit economics."
+    }
+  ],
+  "issues": [
+    {
+      "name": "token_plan",
+      "options": [
+        {
+          "name": "low_cost_cap",
+          "effects": {
+            "revenue": -0.1,
+            "retention": -0.2,
+            "latency": -0.4,
+            "cost": -0.7,
+            "fairness": -0.1
+          },
+          "cost": 0.2,
+          "metadata": {}
+        },
+        {
+          "name": "balanced_dynamic_quota",
+          "effects": {
+            "revenue": 0.35,
+            "retention": 0.45,
+            "latency": -0.1,
+            "cost": -0.25,
+            "fairness": 0.45
+          },
+          "cost": 0.5,
+          "metadata": {}
+        },
+        {
+          "name": "aggressive_unlimited_trial",
+          "effects": {
+            "revenue": 0.6,
+            "retention": 0.5,
+            "latency": 0.25,
+            "cost": 0.65,
+            "fairness": 0.3
+          },
+          "cost": 0.9,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "name": "reward_budget",
+      "options": [
+        {
+          "name": "flat_small_grant",
+          "effects": {
+            "revenue": 0.05,
+            "retention": 0.2,
+            "latency": 0.0,
+            "cost": -0.35,
+            "fairness": 0.25
+          },
+          "cost": 0.3,
+          "metadata": {}
+        },
+        {
+          "name": "tiered_win_win_bonus",
+          "effects": {
+            "revenue": 0.35,
+            "retention": 0.35,
+            "latency": 0.0,
+            "cost": -0.15,
+            "fairness": 0.4
+          },
+          "cost": 0.55,
+          "metadata": {}
+        },
+        {
+          "name": "large_growth_bonus",
+          "effects": {
+            "revenue": 0.55,
+            "retention": 0.25,
+            "latency": 0.0,
+            "cost": 0.45,
+            "fairness": -0.1
+          },
+          "cost": 0.8,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "name": "safety_review",
+      "options": [
+        {
+          "name": "manual_review_only",
+          "effects": {
+            "revenue": -0.1,
+            "retention": 0.05,
+            "latency": 0.35,
+            "cost": 0.2,
+            "fairness": 0.2
+          },
+          "cost": 0.4,
+          "metadata": {}
+        },
+        {
+          "name": "risk_based_auto_review",
+          "effects": {
+            "revenue": 0.25,
+            "retention": 0.35,
+            "latency": -0.2,
+            "cost": -0.1,
+            "fairness": 0.35
+          },
+          "cost": 0.5,
+          "metadata": {}
+        },
+        {
+          "name": "skip_review_for_speed",
+          "effects": {
+            "revenue": 0.35,
+            "retention": -0.25,
+            "latency": -0.45,
+            "cost": -0.3,
+            "fairness": -0.45
+          },
+          "cost": 0.2,
+          "metadata": {}
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "sender": "coordinator",
+      "message_type": "observation",
+      "content": "Starting round 1 with 6 agents.",
+      "data": {},
+      "created_at": "2026-05-01T03:36:09.074525+00:00"
+    },
+    {
+      "sender": "stakeholder:GrowthTeam",
+      "message_type": "proposal",
+      "content": "GrowthTeam preferred proposal has win-win score 68.1463.",
+      "data": {
+        "proposal": {
+          "proposal_id": "growthteam-round-1",
+          "selected_options": {
+            "token_plan": "aggressive_unlimited_trial",
+            "reward_budget": "tiered_win_win_bonus",
+            "safety_review": "risk_based_auto_review"
+          },
+          "utilities": {
+            "GrowthTeam": 96.6304,
+            "InfraTeam": 61.0,
+            "UserAdvocate": 95.1042,
+            "FinanceTeam": 67.3077
+          },
+          "metrics": {
+            "average": 80.0106,
+            "minimum": 61.0,
+            "nash": 78.3749,
+            "conflict_penalty": 16.0219,
+            "winwin_score": 68.1463
+          },
+          "rationale": "GrowthTeam proposes the options that maximize its signed weighted utility.",
+          "accepted_by": [],
+          "blocked_by": []
+        }
+      },
+      "created_at": "2026-05-01T03:36:09.075571+00:00"
+    },
+    {
+      "sender": "stakeholder:InfraTeam",
+      "message_type": "proposal",
+      "content": "InfraTeam preferred proposal has win-win score 71.0409.",
+      "data": {
+        "proposal": {
+          "proposal_id": "infrateam-round-1",
+          "selected_options": {
+            "token_plan": "low_cost_cap",
+            "reward_budget": "flat_small_grant",
+            "safety_review": "risk_based_auto_review"
+          },
+          "utilities": {
+            "GrowthTeam": 69.4565,
+            "InfraTeam": 85.1,
+            "UserAdvocate": 74.1667,
+            "FinanceTeam": 85.6731
+          },
+          "metrics": {
+            "average": 78.5991,
+            "minimum": 69.4565,
+            "nash": 78.2842,
+            "conflict_penalty": 6.9917,
+            "winwin_score": 71.0409
+          },
+          "rationale": "InfraTeam proposes the options that maximize its signed weighted utility.",
+          "accepted_by": [],
+          "blocked_by": []
+        }
+      },
+      "created_at": "2026-05-01T03:36:09.076308+00:00"
+    },
+    {
+      "sender": "stakeholder:UserAdvocate",
+      "message_type": "proposal",
+      "content": "UserAdvocate preferred proposal has win-win score 82.6093.",
+      "data": {
+        "proposal": {
+          "proposal_id": "useradvocate-round-1",
+          "selected_options": {
+            "token_plan": "balanced_dynamic_quota",
+            "reward_budget": "tiered_win_win_bonus",
+            "safety_review": "risk_based_auto_review"
+          },
+          "utilities": {
+            "GrowthTeam": 96.5217,
+            "InfraTeam": 81.3,
+            "UserAdvocate": 100.0,
+            "FinanceTeam": 86.25
+          },
+          "metrics": {
+            "average": 91.0179,
+            "minimum": 81.3,
+            "nash": 90.7024,
+            "conflict_penalty": 7.5522,
+            "winwin_score": 82.6093
+          },
+          "rationale": "UserAdvocate proposes the options that maximize its signed weighted utility.",
+          "accepted_by": [],
+          "blocked_by": []
+        }
+      },
+      "created_at": "2026-05-01T03:36:09.077043+00:00"
+    },
+    {
+      "sender": "stakeholder:FinanceTeam",
+      "message_type": "proposal",
+      "content": "FinanceTeam preferred proposal has win-win score 62.6689.",
+      "data": {
+        "proposal": {
+          "proposal_id": "financeteam-round-1",
+          "selected_options": {
+            "token_plan": "low_cost_cap",
+            "reward_budget": "tiered_win_win_bonus",
+            "safety_review": "skip_review_for_speed"
+          },
+          "utilities": {
+            "GrowthTeam": 70.9783,
+            "InfraTeam": 84.6,
+            "UserAdvocate": 53.75,
+            "FinanceTeam": 90.0962
+          },
+          "metrics": {
+            "average": 74.8561,
+            "minimum": 53.75,
+            "nash": 73.4337,
+            "conflict_penalty": 14.0331,
+            "winwin_score": 62.6689
+          },
+          "rationale": "FinanceTeam proposes the options that maximize its signed weighted utility.",
+          "accepted_by": [],
+          "blocked_by": []
+        }
+      },
+      "created_at": "2026-05-01T03:36:09.077713+00:00"
+    },
+    {
+      "sender": "optimizer",
+      "message_type": "proposal",
+      "content": "Optimizer selected candidate-14 with score 82.6093.",
+      "data": {
+        "selected_proposal": {
+          "proposal_id": "candidate-14",
+          "selected_options": {
+            "token_plan": "balanced_dynamic_quota",
+            "reward_budget": "tiered_win_win_bonus",
+            "safety_review": "risk_based_auto_review"
+          },
+          "utilities": {
+            "GrowthTeam": 96.5217,
+            "InfraTeam": 81.3,
+            "UserAdvocate": 100.0,
+            "FinanceTeam": 86.25
+          },
+          "metrics": {
+            "average": 91.0179,
+            "minimum": 81.3,
+            "nash": 90.7024,
+            "conflict_penalty": 7.5522,
+            "winwin_score": 82.6093
+          },
+          "rationale": "Selected from Pareto frontier using weighted blend of average utility, minimum utility, Nash social welfare, and conflict penalty.",
+          "accepted_by": [],
+          "blocked_by": []
+        },
+        "candidate_count": 27,
+        "pareto_frontier_count": 9
+      },
+      "created_at": "2026-05-01T03:36:09.081727+00:00"
+    },
+    {
+      "sender": "critic",
+      "message_type": "critique",
+      "content": "Proposal candidate-14 clears all veto thresholds.",
+      "data": {
+        "proposal": {
+          "proposal_id": "candidate-14",
+          "selected_options": {
+            "token_plan": "balanced_dynamic_quota",
+            "reward_budget": "tiered_win_win_bonus",
+            "safety_review": "risk_based_auto_review"
+          },
+          "utilities": {
+            "GrowthTeam": 96.5217,
+            "InfraTeam": 81.3,
+            "UserAdvocate": 100.0,
+            "FinanceTeam": 86.25
+          },
+          "metrics": {
+            "average": 91.0179,
+            "minimum": 81.3,
+            "nash": 90.7024,
+            "conflict_penalty": 7.5522,
+            "winwin_score": 82.6093
+          },
+          "rationale": "Selected from Pareto frontier using weighted blend of average utility, minimum utility, Nash social welfare, and conflict penalty.",
+          "accepted_by": [
+            "GrowthTeam",
+            "InfraTeam",
+            "UserAdvocate",
+            "FinanceTeam"
+          ],
+          "blocked_by": []
+        },
+        "thresholds": {
+          "GrowthTeam": 58.0,
+          "InfraTeam": 57.0,
+          "UserAdvocate": 60.0,
+          "FinanceTeam": 56.0
+        }
+      },
+      "created_at": "2026-05-01T03:36:09.082161+00:00"
+    },
+    {
+      "sender": "coordinator",
+      "message_type": "decision",
+      "content": "Consensus reached on candidate-14 in round 1.",
+      "data": {
+        "proposal": {
+          "proposal_id": "candidate-14",
+          "selected_options": {
+            "token_plan": "balanced_dynamic_quota",
+            "reward_budget": "tiered_win_win_bonus",
+            "safety_review": "risk_based_auto_review"
+          },
+          "utilities": {
+            "GrowthTeam": 96.5217,
+            "InfraTeam": 81.3,
+            "UserAdvocate": 100.0,
+            "FinanceTeam": 86.25
+          },
+          "metrics": {
+            "average": 91.0179,
+            "minimum": 81.3,
+            "nash": 90.7024,
+            "conflict_penalty": 7.5522,
+            "winwin_score": 82.6093
+          },
+          "rationale": "Selected from Pareto frontier using weighted blend of average utility, minimum utility, Nash social welfare, and conflict penalty.",
+          "accepted_by": [
+            "GrowthTeam",
+            "InfraTeam",
+            "UserAdvocate",
+            "FinanceTeam"
+          ],
+          "blocked_by": []
+        }
+      },
+      "created_at": "2026-05-01T03:36:09.082512+00:00"
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "candidate-14",
+      "selected_options": {
+        "token_plan": "balanced_dynamic_quota",
+        "reward_budget": "tiered_win_win_bonus",
+        "safety_review": "risk_based_auto_review"
+      },
+      "utilities": {
+        "GrowthTeam": 96.5217,
+        "InfraTeam": 81.3,
+        "UserAdvocate": 100.0,
+        "FinanceTeam": 86.25
+      },
+      "metrics": {
+        "average": 91.0179,
+        "minimum": 81.3,
+        "nash": 90.7024,
+        "conflict_penalty": 7.5522,
+        "winwin_score": 82.6093
+      },
+      "rationale": "Selected from Pareto frontier using weighted blend of average utility, minimum utility, Nash social welfare, and conflict penalty.",
+      "accepted_by": [
+        "GrowthTeam",
+        "InfraTeam",
+        "UserAdvocate",
+        "FinanceTeam"
+      ],
+      "blocked_by": []
+    }
+  ],
+  "final_proposal": {
+    "proposal_id": "candidate-14",
+    "selected_options": {
+      "token_plan": "balanced_dynamic_quota",
+      "reward_budget": "tiered_win_win_bonus",
+      "safety_review": "risk_based_auto_review"
+    },
+    "utilities": {
+      "GrowthTeam": 96.5217,
+      "InfraTeam": 81.3,
+      "UserAdvocate": 100.0,
+      "FinanceTeam": 86.25
+    },
+    "metrics": {
+      "average": 91.0179,
+      "minimum": 81.3,
+      "nash": 90.7024,
+      "conflict_penalty": 7.5522,
+      "winwin_score": 82.6093
+    },
+    "rationale": "Selected from Pareto frontier using weighted blend of average utility, minimum utility, Nash social welfare, and conflict penalty.",
+    "accepted_by": [
+      "GrowthTeam",
+      "InfraTeam",
+      "UserAdvocate",
+      "FinanceTeam"
+    ],
+    "blocked_by": []
+  }
+}
